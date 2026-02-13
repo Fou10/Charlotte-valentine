@@ -1,0 +1,159 @@
+sur quel iditeur de texte je peux faire ça
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Charlotte ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    top: 30vh;
+}
+
+h1 {
+    font-size: 3em;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.2s;
+}
+
+#yesBtn {
+    background-color: #ff1493;
+    color: white;
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff1493;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Charlotte, veux-tu être ma Valentine ? 💖</h1>
+    <div class="buttons">
+        <button id="yesBtn">Oui 💘</button>
+        <button id="noBtn">Non 😢</button>
+    </div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div class="lovePage">
+        <h1 class="loveText">OH MON PETIT CHAT ❤️</h1>
+        <p class="subText">Tu as pas le choix de toute façon 💖</p>
+    </div>
+    `;
+    document.body.style.background = "radial-gradient(circle, #ff69b4, #ff1493)";
+    startHeartRain();
+});
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+function startHeartRain() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "-20px";
+        heart.style.fontSize = Math.random() * 30 + 20 + "px";
+        heart.style.animation = "fall 4s linear forwards";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 200);
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+.lovePage {
+    text-align: center;
+    margin-top: 30vh;
+    color: white;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.loveText {
+    font-size: 4em;
+    text-shadow: 0 0 20px white;
+}
+
+.subText {
+    font-size: 1.5em;
+    margin-top: 20px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
